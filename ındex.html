@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="ShopDee - เว็บแอปพลิเคชันช้อปปิ้งออนไลน์ ค้นหาสินค้า สั่งซื้อ ชำระเงิน และติดตามการจัดส่ง">
+    <meta property="og:title" content="ShopDee - ช้อปปิ้งออนไลน์ ครบจบในที่เดียว">
+    <meta property="og:description" content="เลือกสินค้าที่ถูกใจ ระบุตำแหน่งจัดส่ง และชำระเงินง่ายๆ ครบจบในแอปเดียว">
+    <meta property="og:type" content="website">
     <title>ShopDee - ช้อปปิ้งออนไลน์ ครบจบในที่เดียว</title>
+    <!-- ป้องกัน Error 404 favicon.ico บน GitHub Pages -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
     <!-- โหลด Tailwind CSS สำหรับตกแต่ง UI -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- โหลดฟอนต์ Prompt และ Inter จาก Google Fonts เพื่อความสวยงามของภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- โหลด FontAwesome สำหรับไอคอน -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         body {
             font-family: 'Prompt', 'Inter', sans-serif;
@@ -97,7 +106,7 @@
 
                     <!-- ปุ่มโปรไฟล์ผู้ใช้งาน (แสดงเมื่อล็อกอินแล้ว) -->
                     <button id="navProfileBtn" onclick="switchView('profile')" class="hidden sm:flex items-center gap-2 hover:bg-orange-600/50 p-1.5 rounded-xl transition">
-                        <img id="navUserAvatar" src="https://placehold.co/100x100/ffffff/ea580c?text=U" alt="User" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+                        <img id="navUserAvatar" src="https://placehold.co/100x100/ffffff/ea580c?text=U" onerror="this.src='https://placehold.co/100x100/ea580c/ffffff?text=USER'" alt="User" class="w-8 h-8 rounded-full border-2 border-white object-cover">
                         <span id="navUserName" class="text-sm font-medium max-w-[100px] truncate">ผู้ใช้งาน</span>
                     </button>
                 </div>
@@ -1323,7 +1332,7 @@
                     class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer flex flex-col justify-between group">
                     <div>
                         <div class="relative overflow-hidden bg-gray-50 aspect-square">
-                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <img src="${product.image}" onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=ShopDee'" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded-md">${product.category}</span>
                         </div>
                         <div class="p-3">
